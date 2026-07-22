@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Amazon FBA Revenue & Fee Calculator | Etsy Sellers & Shopify Profit Tool</title>
+  <meta name="description" content="Free Amazon FBA revenue and fee calculator for Etsy sellers, Amazon sellers, and Shopify merchants. Estimate net profit, FBA fees, and compare with Etsy SEO analyzer insights.">
+  <meta name="keywords" content="amazon fba calculator, etsy seo analyzer, shopify profit calculator, json to csv, developer tools, etsy sellers, amazon sellers, amazon fba revenue & fee calculator">
+  <link rel="canonical" href="https://example.com/amazon-fba-calculator">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Amazon FBA Revenue & Fee Calculator for Etsy & Shopify Sellers">
+  <meta property="og:description" content="Calculate net profit after Amazon FBA fees. Built for Etsy sellers, Shopify merchants, and Amazon sellers. Includes affiliate tools & resources.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/amazon-fba-calculator">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f4f7fc;
+      color: #1a2634;
+      line-height: 1.5;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    header {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #e9edf2;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0f1a2c;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #4b5b6c;
+      background: #eef2f6;
+      padding: 4px 14px;
+      border-radius: 40px;
+      margin-left: 8px;
+    }
+    .subhead {
+      margin-top: 10px;
+      color: #2c3e50;
+      font-size: 1.1rem;
+      max-width: 720px;
+    }
+    .subhead span {
+      background: #d4e1f0;
+      padding: 2px 12px;
+      border-radius: 30px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin: 4px 4px 0 0;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 24px 0;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .card h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #eef2f6;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .input-group {
+      margin-bottom: 18px;
+    }
+    .input-group label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #1f2a3f;
+    }
+    .input-group .hint {
+      font-size: 0.75rem;
+      color: #5c6f87;
+      margin-top: 2px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid #ccd7e4;
+      border-radius: 16px;
+      background: #fafcff;
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      border-color: #1e6df2;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 109, 242, 0.15);
+    }
+    .btn {
+      background: #1e6df2;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn:hover {
+      background: #1552c4;
+      transform: scale(0.98);
+    }
+    .btn-secondary {
+      background: #e9edf2;
+      color: #1a2634;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover {
+      background: #d5dce6;
+    }
+    .result-panel {
+      background: #f0f5fe;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #d0dbe9;
+    }
+    .result-row:last-child {
+      border-bottom: none;
+    }
+    .result-label {
+      font-weight: 400;
+      color: #2c3e50;
+    }
+    .result-value {
+      font-weight: 600;
+      color: #0b1b33;
+    }
+    .highlight {
+      background: #1e6df2;
+      color: white;
+      padding: 2px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+    }
+    .ad-placeholder {
+      background: #f2f5f9;
+      border-radius: 20px;
+      padding: 16px 20px;
+      text-align: center;
+      border: 1px dashed #bcc9db;
+      color: #3f556b;
+      font-size: 0.9rem;
+      margin: 24px 0 12px;
+    }
+    .ad-placeholder strong {
+      color: #1e6df2;
+    }
+    .affiliate-section {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin: 24px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .affiliate-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .affiliate-item {
+      background: #f8faff;
+      padding: 12px 18px;
+      border-radius: 40px;
+      border: 1px solid #dce3ee;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .affiliate-item a {
+      text-decoration: none;
+      color: #1e6df2;
+    }
+    .affiliate-item a:hover {
+      text-decoration: underline;
+    }
+    .privacy-note {
+      background: #eef2f6;
+      border-radius: 18px;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      color: #2c3e50;
+      margin: 32px 0 16px;
+      text-align: center;
+      border: 1px solid #dce3ee;
+    }
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      color: #4b5b6c;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .grid-2col {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      header {
+        padding: 18px;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+    .tooltip {
+      font-size: 0.8rem;
+      background: #eef2f6;
+      padding: 4px 10px;
+      border-radius: 30px;
+    }
+    .flex-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📦 Amazon FBA Revenue & Fee Calculator <small>Etsy · Shopify</small></h1>
+    <div class="subhead">
+      ⚡ Net profit after FBA fees · Built for <span>Etsy sellers</span> <span>Amazon sellers</span> <span>Shopify merchants</span>
+      <span>JSON to CSV</span> <span>Developer tools</span>
+    </div>
+    <p style="margin-top: 8px; color: #3a4c62;"><span class="tooltip">🔍 Also try: Etsy SEO analyzer, Shopify profit calculator</span></p>
+  </header>
+
+  <!-- Main tool grid -->
+  <div class="grid-2col">
+    <!-- Input card -->
+    <div class="card">
+      <h2>💰 Selling details</h2>
+      <div class="input-group">
+        <label for="sellingPrice">Selling price (USD) <span class="hint">e.g. 29.99</span></label>
+        <input type="number" id="sellingPrice" placeholder="29.99" step="0.01" min="0" value="29.99">
+      </div>
+      <div class="input-group">
+        <label for="productCost">Product cost (COGS) <span class="hint">per unit</span></label>
+        <input type="number" id="productCost" placeholder="8.50" step="0.01" min="0" value="8.50">
+      </div>
+      <div class="input-group">
+        <label for="category">Amazon category</label>
+        <select id="category">
+          <option value="standard">Standard (15% referral)</option>
+          <option value="clothing">Clothing (17% referral)</option>
+          <option value="electronics">Electronics (8% referral, max $40)</option>
+          <option value="furniture">Furniture (15%, max $50)</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="fulfillment">Fulfillment</label>
+        <select id="fulfillment">
+          <option value="fba">FBA (Amazon fulfillment)</option>
+          <option value="fbm">FBM (Merchant fulfilled)</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="shippingCost">Shipping cost (if FBM) <span class="hint">or 0 for FBA</span></label>
+        <input type="number" id="shippingCost" placeholder="4.99" step="0.01" min="0" value="0">
+      </div>
+      <button class="btn" id="calculateBtn">📊 Calculate net profit</button>
+      <button class="btn btn-secondary" id="resetBtn">↺ Reset to defaults</button>
+    </div>
+
+    <!-- Results card -->
+    <div class="card">
+      <h2>📈 Net Profit Estimate</h2>
+      <div class="result-panel" id="resultPanel">
+        <div class="result-row"><span class="result-label">Revenue</span><span class="result-value" id="revenueDisplay">$29.99</span></div>
+        <div class="result-row"><span class="result-label">Amazon referral fee</span><span class="result-value" id="referralFeeDisplay">-$4.50</span></div>
+        <div class="result-row"><span class="result-label">FBA fulfillment fee</span><span class="result-value" id="fulfillmentFeeDisplay">-$5.42</span></div>
+        <div class="result-row"><span class="result-label">Shipping (if FBM)</span><span class="result-value" id="shippingDisplay">$0.00</span></div>
+        <div class="result-row"><span class="result-label">Product cost (COGS)</span><span class="result-value" id="cogsDisplay">-$8.50</span></div>
+        <div class="result-row" style="border-bottom: 2px solid #b0c6dd; font-weight: 600;"><span class="result-label">💰 Net profit</span><span class="result-value" id="netProfitDisplay">$11.57</span></div>
+        <div class="result-row"><span class="result-label">Margin</span><span class="result-value" id="marginDisplay">38.6%</span></div>
+      </div>
+      <p style="margin-top: 12px; font-size:0.85rem; color:#3f556b;">*Fees are estimates. Refer to Amazon rate cards.</p>
+    </div>
+  </div>
+
+  <!-- Ad placeholder (visible) -->
+  <div class="ad-placeholder">
+    <strong>📢 Ad Placeholder</strong> — Amazon seller tool: <span style="background:#eef2f6; padding:2px 12px; border-radius:30px;">SellerSprite · Jungle Scout · Helium 10</span> (affiliates)
+  </div>
+
+  <!-- Affiliate / resource section -->
+  <div class="affiliate-section">
+    <h2 style="font-size:1.3rem; margin-bottom:16px;">🛠️ Tools & resources for Etsy & Amazon sellers</h2>
+    <div class="affiliate-grid">
+      <span class="affiliate-item"><a href="#">📊 Etsy SEO Analyzer</a></span>
+      <span class="affiliate-item"><a href="#">📈 Shopify Profit Calculator</a></span>
+      <span class="affiliate-item"><a href="#">🔁 JSON to CSV converter</a></span>
+      <span class="affiliate-item"><a href="#">🧰 Amazon FBA toolkit</a></span>
+      <span class="affiliate-item"><a href="#">📦 FBA revenue dashboard</a></span>
+      <span class="affiliate-item"><a href="#">⚙️ Developer tools</a></span>
+    </div>
+    <p style="margin-top: 12px; font-size:0.9rem; color:#2c3e50;">*Affiliate links may earn commission. Supports free tools.</p>
+  </div>
+
+  <!-- Privacy note -->
+  <div class="privacy-note">
+    🔒 <strong>Privacy note:</strong> Events may be counted anonymously for product improvement. No personal data collected. 
+    We use anonymous metrics to improve the calculator. 
+    <span style="display:inline-block; background:#d4e1f0; padding:0 10px; border-radius:30px; margin-left:6px;">reportEvent()</span>
+  </div>
+
+  <footer>
+    <p>Amazon FBA Revenue & Fee Calculator · For Etsy sellers, Shopify, Amazon sellers · v1.0</p>
+    <p style="margin-top:6px;">💡 Use with real data. Always verify with Amazon seller central.</p>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    "use strict";
+
+    // DOM refs
+    const sellingPriceInput = document.getElementById('sellingPrice');
+    const productCostInput = document.getElementById('productCost');
+    const categorySelect = document.getElementById('category');
+    const fulfillmentSelect = document.getElementById('fulfillment');
+    const shippingCostInput = document.getElementById('shippingCost');
+    const calculateBtn = document.getElementById('calculateBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const revenueDisplay = document.getElementById('revenueDisplay');
+    const referralFeeDisplay = document.getElementById('referralFeeDisplay');
+    const fulfillmentFeeDisplay = document.getElementById('fulfillmentFeeDisplay');
+    const shippingDisplay = document.getElementById('shippingDisplay');
+    const cogsDisplay = document.getElementById('cogsDisplay');
+    const netProfitDisplay = document.getElementById('netProfitDisplay');
+    const marginDisplay = document.getElementById('marginDisplay');
+
+    // ---- Fee helpers (simplified Amazon FBA fee estimates) ----
+    function calcReferralFee(price, category) {
+      let rate = 0.15;
+      let cap = Infinity;
+      if (category === 'clothing') rate = 0.17;
+      else if (category === 'electronics') { rate = 0.08; cap = 40; }
+      else if (category === 'furniture') { rate = 0.15; cap = 50; }
+      let fee = price * rate;
+      if (fee > cap) fee = cap;
+      return Math.round(fee * 100) / 100;
+    }
+
+    function calcFulfillmentFee(price, fulfillment) {
+      // simplified FBA small standard vs FBM = 0
+      if (fulfillment === 'fbm') return 0;
+      // FBA fee based on price tier (rough estimate)
+      if (price <= 10) return 3.50;
+      if (price <= 25) return 5.42;
+      if (price <= 50) return 6.80;
+      return 8.50;
+    }
+
+    function calculate() {
+      // read values
+      const price = parseFloat(sellingPriceInput.value) || 0;
+      const cost = parseFloat(productCostInput.value) || 0;
+      const category = categorySelect.value;
+      const fulfillment = fulfillmentSelect.value;
+      const shipping = parseFloat(shippingCostInput.value) || 0;
+
+      // fees
+      const referral = calcReferralFee(price, category);
+      let fulfillmentFee = 0;
+      if (fulfillment === 'fba') {
+        fulfillmentFee = calcFulfillmentFee(price, 'fba');
+      } else {
+        fulfillmentFee = 0; // FBM no fulfillment fee, but shipping cost may apply
+      }
+
+      // shipping: if FBM, shipping cost is paid by seller? we treat as cost. if FBA, no shipping cost.
+      let shippingCostEffective = 0;
+      if (fulfillment === 'fbm') {
+        shippingCostEffective = shipping; // seller pays shipping
+      } else {
+        shippingCostEffective = 0; // FBA includes shipping
+      }
+
+      const totalCosts = cost + referral + fulfillmentFee + shippingCostEffective;
+      const netProfit = price - totalCosts;
+      const margin = price > 0 ? (netProfit / price) * 100 : 0;
+
+      // update display
+      revenueDisplay.textContent = `$${price.toFixed(2)}`;
+      referralFeeDisplay.textContent = `-$${referral.toFixed(2)}`;
+      fulfillmentFeeDisplay.textContent = fulfillment === 'fba' ? `-$${fulfillmentFee.toFixed(2)}` : `$0.00`;
+      shippingDisplay.textContent = fulfillment === 'fbm' ? `-$${shippingCostEffective.toFixed(2)}` : `$0.00`;
+      cogsDisplay.textContent = `-$${cost.toFixed(2)}`;
+      netProfitDisplay.textContent = `$${netProfit.toFixed(2)}`;
+      marginDisplay.textContent = `${margin.toFixed(1)}%`;
+
+      // reportEvent for calculation (anonymous)
+      reportEvent('fba_calculate', {
+        price: price,
+        category: category,
+        fulfillment: fulfillment,
+        netProfit: Math.round(netProfit * 100) / 100
+      });
+    }
+
+    // ---- reportEvent ----
+    function reportEvent(name, payload) {
+      if (typeof window.ORGANISM_METRICS_ENDPOINT === 'string' && window.ORGANISM_METRICS_ENDPOINT.length > 0) {
+        try {
+          const body = JSON.stringify({ event: name, payload: payload, timestamp: new Date().toISOString() });
+          fetch(window.ORGANISM_METRICS_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(() => {}); // silently fail
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    // reset to defaults
+    function resetDefaults() {
+      sellingPriceInput.value = '29.99';
+      productCostInput.value = '8.50';
+      categorySelect.value = 'standard';
+      fulfillmentSelect.value = 'fba';
+      shippingCostInput.value = '0';
+      calculate();
+      reportEvent('fba_reset', { default: true });
+    }
+
+    // event listeners
+    calculateBtn.addEventListener('click', calculate);
+    resetBtn.addEventListener('click', resetDefaults);
+    // also recalc on enter? but button is fine
+
+    // initial calculation
+    calculate();
+
+    // expose reportEvent globally (optional)
+    window.reportEvent = reportEvent;
+
+    // if endpoint is not configured, no call made.
+    // Example: if you want to test, set window.ORGANISM_METRICS_ENDPOINT = "https://example.com/metrics";
+    // but not set by default.
+
+  })();
+</script>
+
+<!-- Example of setting endpoint (commented) – only for demo, not active -->
+<!-- <script> window.ORGANISM_METRICS_ENDPOINT = "https://example.com/api/metrics"; </script> -->
+
+
+<section data-organism-discovery="hub" style="margin:32px auto 20px;max-width:1040px;padding:16px;border-top:1px solid #d9e2ec;color:#475569;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <strong style="display:block;color:#0f172a;margin-bottom:6px">More free browser tools</strong>
+  <p style="margin:0 0 8px">This page is part of an autonomous micro-tool network. Explore the live tool directory and related utilities.</p>
+  <p style="margin:0"><a href="https://kingms888.github.io/do-digital-organism-index/" style="color:#0f766e;font-weight:700">Open the tool directory</a> </p>
+</section>
+</body>
+</html>
